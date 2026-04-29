@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Word Packs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Flashcards</h2>
+
+<!-- NEW carousel replaces old card -->
+<div class="carousel" id="carousel"></div>
+
+<div class="controls">
+  <div class="nav">
+    <button onclick="prevCard()">⬅ Prev</button>
+    <span id="counter">1 / 1</span>
+    <button onclick="nextCard()">Next ➡</button>
+  </div>
+
+  <div class="add-card">
+    <h3>Add Card</h3>
+    <div class="inputs">
+      <input id="german" placeholder="German">
+      <input id="english" placeholder="English">
+      <button onclick="addCard()">Add</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

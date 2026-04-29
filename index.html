@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Learn German</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+<div class="bg-glow"></div>
+<div class="particles"></div>
+<!-- 🔥 APP BAR -->
+<div class="app-bar">
+
+    <div class="logo">
+        <img src="deutschmaster_logo_v1.png" class="logo-img" alt="logo">
+        <div class="logo-text">
+            <span class="deutsch">Deutsch</span><br>
+            <span class="master">Master</span>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <span onclick="goHome()">Levels</span>
+        <span onclick="#">About</span>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    <div class="hero-text">
+        <h1>
+            WANNA <span class="highlight">MASTER GERMAN VOCAB</span>?
+        </h1>
+
+        <h2>Choose your level</h2>
+        <p class="hero-sub">
+            Start learning Today 🚀
+        </p>
+    </div>
+
+    <div class="grid">
+        <div class="level" onclick="goLevel('A1')">
+            <div class="level-title">A1</div>
+            <span>1000 Words</span>
+            <div class="badge easy">Easy</div>
+        </div>
+
+        <div class="level" onclick="goLevel('A2')">
+            <div class="level-title">A2</div>
+            <span>2000 Words</span>
+            <div class="badge medium">Medium</div>
+        </div>
+
+        <div class="level" onclick="goLevel('B1')">
+            <div class="level-title">B1</div>
+            <span>4000 Words</span>
+            <div class="badge hard">Hard</div>
+        </div>
+
+        <div class="level" onclick="goLevel('B2')">
+            <div class="level-title">B2</div>
+            <span>6000 Words</span>
+            <div class="badge expert">Expert</div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+
+<script>
+    const particleContainer = document.querySelector(".particles");
+
+    for (let i = 0; i < 20; i++) {
+      let span = document.createElement("span");
+      span.style.left = Math.random() * 100 + "%";
+      span.style.animationDuration = (15 + Math.random() * 10) + "s";
+      particleContainer.appendChild(span);
+    }
+</script>
+
+<footer class="footer">
+    <p>© 2026 Learn German • Built by Sakib</p>
+</footer>
+
+</html>

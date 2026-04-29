@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Word Packs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-bar">
+
+    <div class="logo">
+        <img src="deutschmaster_logo_v1.png" class="logo-img" alt="logo">
+        <div class="logo-text">
+            <span class="deutsch">Deutsch</span><br>
+            <span class="master">Master</span>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <span onclick="goHome()">Levels</span>
+        <span onclick="#">About</span>
+    </div>
+
+</div>
+<h2 id="title"></h2>
+
+<div class="grid" id="days"></div>
+
+<script>
+    const level = localStorage.getItem("level");
+
+    // fallback if user refreshes page directly
+    if (!level) {
+      document.getElementById("title").innerText = "No Level Selected";
+    } else {
+      document.getElementById("title").innerText = level + " - Word Packs";
+    }
+
+    let container = document.getElementById("days");
+
+    for (let i = 1; i <= 30; i++) {
+      let div = document.createElement("div");
+      div.className = "level";
+     div.innerHTML = `
+      <div class="day-card">
+        <div class="day-number">Day ${i}</div>
+        <div class="day-sub">50 Words</div>
+        <div class="day-status ${i === 1 ? "active" : ""}">
+          ${i === 1 ? "Start" : "Locked"}
+        </div>
+      </div>
+    `;
+      div.onclick = () => {
+        localStorage.setItem("day", i);
+        window.location = "flashcards.html";
+      };
+      container.appendChild(div);
+    }
+</script>
+<footer class="footer">
+    <p>© 2026 Learn German • Built by Sakib</p>
+</footer>
+</body>
+</html>
